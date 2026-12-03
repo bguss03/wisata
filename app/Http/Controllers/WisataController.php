@@ -2,8 +2,9 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
 use App\Models\Wisata;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class WisataController extends Controller
 {
@@ -20,10 +21,10 @@ class WisataController extends Controller
     public function create(Request $request)
     {
         try {
-            \Illuminate\Support\Facades\DB::statement('ALTER TABLE `wisata` MODIFY `id_wisata` INT NOT NULL AUTO_INCREMENT');
+            DB::statement('ALTER TABLE `wisata` MODIFY `id_wisata` INT NOT NULL AUTO_INCREMENT');
         } catch (\Throwable $e) {
             try {
-                \Illuminate\Support\Facades\DB::statement('ALTER TABLE `wisata` MODIFY `id_wisata` INT NOT NULL PRIMARY KEY AUTO_INCREMENT');
+                DB::statement('ALTER TABLE `wisata` MODIFY `id_wisata` INT NOT NULL PRIMARY KEY AUTO_INCREMENT');
             } catch (\Throwable $e2) {
             }
         }
@@ -65,6 +66,7 @@ class WisataController extends Controller
     public function delete($id)
     {
         Wisata::findOrFail($id)->delete();
+
         return response('Deleted Successfully', 200);
     }
 }

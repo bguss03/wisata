@@ -12,4 +12,3 @@ Route::group(['prefix' => 'api'], function () {
     Route::delete('wisata/{id}', [WisataController::class, 'delete']);
     Route::put('wisata/{id}', [WisataController::class, 'update']);
 });
-

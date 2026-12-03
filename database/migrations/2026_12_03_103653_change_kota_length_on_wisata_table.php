@@ -9,12 +9,12 @@ return new class extends Migration
     /**
      * Run the migrations.
      */
-  public function up(): void
-{
-    Schema::table('wisata', function (Blueprint $table) {
-        $table->string('kota', 100)->change();
-    });
-}
+    public function up(): void
+    {
+        Schema::table('wisata', function (Blueprint $table) {
+            $table->string('kota', 100)->change();
+        });
+    }
 
     /**
      * Reverse the migrations.

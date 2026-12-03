@@ -7,7 +7,9 @@ use Illuminate\Database\Eloquent\Model;
 class Wisata extends Model
 {
     protected $table = 'wisata';
+
     protected $primaryKey = 'id_wisata';
+
     public $timestamps = false;
 
     /**
@@ -16,7 +18,7 @@ class Wisata extends Model
      * @var array
      */
     protected $fillable = [
-        'id_wisata', 'kota', 'landmark', 'tarif'
+        'id_wisata', 'kota', 'landmark', 'tarif',
     ];
 
     /**
