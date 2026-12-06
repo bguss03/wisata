@@ -15,7 +15,7 @@ class Wisata extends Model
     /**
      * The attributes that are mass assignable.
      *
-     * @var array
+     * @var list<string>
      */
     protected $fillable = [
         'id_wisata', 'kota', 'landmark', 'tarif',
@@ -24,7 +24,7 @@ class Wisata extends Model
     /**
      * The attributes excluded from the model's JSON form.
      *
-     * @var array
+     * @var list<string>
      */
     protected $hidden = [];
 }

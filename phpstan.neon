@@ -10,4 +10,7 @@ parameters:
         - database/
         - routes/
 
+    parallel:
+        maximumNumberOfProcesses: 1
+
     level: 7
