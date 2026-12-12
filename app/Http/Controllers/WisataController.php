@@ -6,10 +6,19 @@ use App\Models\Wisata;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
+use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Support\Facades\DB;
 
-class WisataController extends Controller
+class WisataController extends Controller implements HasMiddleware
 {
+    /**
+     * @return array<int, string>
+     */
+    public static function middleware(): array
+    {
+        return ['auth:api'];
+    }
+
     public function showAll(): JsonResponse
     {
         return response()->json(Wisata::all());
